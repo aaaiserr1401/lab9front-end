@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import { FixedSizeList as List } from 'react-window';
-import { Item } from './generateItems';
+import { FixedSizeList } from 'react-window';
+import type { Item } from './generateItems';
 
 interface VirtualListProps {
   items: Item[];
@@ -37,14 +37,14 @@ const VirtualList: React.FC<VirtualListProps> = ({ items }) => {
         value={filter}
         onChange={handleFilterChange}
       />
-      <List
+      <FixedSizeList
         height={400}
         itemCount={filteredItems.length}
         itemSize={50}
         width={300}
       >
         {renderItem}
-      </List>
+      </FixedSizeList>
     </div>
   );
 };

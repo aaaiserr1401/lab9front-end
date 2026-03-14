@@ -3,7 +3,7 @@ import { generateItems } from '../Lab_09/task2/generateItems';
 import VirtualList from '../Lab_09/task2/VirtualList';
 import RegularList from '../Lab_09/task2/RegularList';
 
-const items = generateItems(10000);
+const items = generateItems(1000);
 
 function App() {
   return (
