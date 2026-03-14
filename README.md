@@ -1,53 +1,72 @@
-# React + TypeScript + Vite
+# Лабораторная 9: Мемоизация и Виртуализация в React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Лабораторная 9.1: Мемоизация (50 баллов)
 
-Currently, two official plugins are available:
+### Цель
+Оптимизировать компоненты React, чтобы предотвратить ненужные ререндеры.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Задание 1: Создание неоптимизированного Dashboard (15 баллов)
+- Создан проект React TypeScript с Vite.
+- Родительский компонент Dashboard.tsx с часто обновляемым состоянием (count, обновляется каждую секунду).
+- Дочерние компоненты: UserCard, AnalyticsChart, ActivityFeed без оптимизации.
+- Добавлены console.log для отслеживания рендеров в консоли.
 
-## React Compiler
+### Задание 2: Оптимизация с React.memo (15 баллов)
+- Применен React.memo к компоненту UserCard, чтобы он перерисовывался только при изменении пропса user.
+- Реализована кастомная функция сравнения пропсов для демонстрации.
+- Разница в поведении: UserCard не рендерится при изменении count, только при изменении user.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Задание 3: Оптимизация с useMemo (10 баллов)
+- Компонент AnalyticsChart с тяжелым вычислением (цикл на 10 млн итераций для суммы).
+- Использован useMemo для кэширования результата, вычисление запускается только один раз.
+- Логи показывают, что тяжелое вычисление не повторяется при каждом рендере.
 
-## Expanding the ESLint configuration
+### Задание 4: Оптимизация с useCallback (10 баллов)
+- Создан компонент Button, обернутый в React.memo.
+- Использован useCallback в Dashboard для стабильной ссылки на функцию onClick.
+- Стабильность рендеров: Button не рендерится при изменении count.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Лабораторная 9.2: Виртуализация (50 баллов)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Цель
+Реализовать эффективное отображение списков из 10 000+ элементов.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Задание 1: Установка библиотеки (10 баллов)
+- Установлена библиотека react-window и её типы (@types/react-window).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Задание 2: Генерация большого набора данных (10 баллов)
+- Создана утилита generateItems.ts для создания 10,000 моковых объектов.
+- Каждый объект имеет id, name, category для фильтрации.
+
+### Задание 3: Реализация виртуализированного списка (20 баллов)
+- Создан компонент VirtualList с использованием FixedSizeList из react-window.
+- Реализован функционал поиска и фильтрации элементов по name или category.
+- Использован useMemo для фильтрации данных и useCallback для обработчиков событий.
+
+### Задание 4: Сравнение производительности (10 баллов)
+- Создан RegularList, который рендерит все 10,000 элементов через .map().
+- Сравнение:
+  - Время рендера: VirtualList рендерит только видимые элементы (~8-10), RegularList все 10,000.
+  - Количество DOM-узлов: VirtualList имеет меньше узлов.
+  - Плавность прокрутки: VirtualList плавная, RegularList может лагать при большом количестве.
+
+## Запуск проекта
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Структура проекта
+- `Lab_09/task1/`: Компоненты для мемоизации
+- `Lab_09/task2/`: Компоненты для виртуализации
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
+## Git дисциплина
+- Использованы Conventional Commits.
+- Сделаны минимум 3 коммита: initial setup, task1, task2.
+
+## Качество кода
+- Отсутствуют ошибки TypeScript.
+- Наличие файла README с объяснением техник.
 import reactDom from 'eslint-plugin-react-dom'
 
 export default defineConfig([
