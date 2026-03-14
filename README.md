@@ -71,6 +71,7 @@ npm run dev
 ## Качество кода
 - Отсутствуют ошибки TypeScript.
 - Наличие файла README с объяснением техник.
+- Отчет AI_REPORT (использовался ИИ для генерации и оптимизации кода).
 import reactDom from 'eslint-plugin-react-dom'
 
 export default defineConfig([
